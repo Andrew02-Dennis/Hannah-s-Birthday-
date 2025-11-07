@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surprise!</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="surprise">
+  <div class="container">
+    <div class="explosion" id="explosion"></div>
+
+    <h1>💅 Congratulations! 💅</h1>
+    <p>You’ve officially won a <strong>FREE TRIP to the nail salon!</strong></p>
+    <p> you’ve earned it! 🌸</p>
+
+    <div class="confetti"></div>
+
+    <button onclick="window.location.href='index.html'">Go Back 💌</button>
+
+    <footer>HAPPPPPPPPY BIRTHDAY💖</footer>
+  </div>
+
+  <script>
+    // Create confetti
+    const confettiContainer = document.querySelector('.confetti');
+    for (let i = 0; i < 60; i++) {
+      const piece = document.createElement('div');
+      piece.classList.add('confetti-piece');
+      piece.style.left = Math.random() * 100 + '%';
+      piece.style.animationDelay = Math.random() * 3 + 's';
+      confettiContainer.appendChild(piece);
+    }
+
+    // Explosion animation
+    const explosion = document.getElementById('explosion');
+    for (let i = 0; i < 40; i++) {
+      const spark = document.createElement('span');
+      spark.classList.add('spark');
+      spark.style.setProperty('--x', (Math.random() - 0.5) * 200 + 'px');
+      spark.style.setProperty('--y', (Math.random() - 0.5) * 200 + 'px');
+      spark.style.backgroundColor = `hsl(${Math.random() * 360}, 80%, 60%)`;
+      explosion.appendChild(spark);
+    }
+
+    // Remove explosion after animation
+    setTimeout(() => explosion.remove(), 1500);
+  </script>
+</body>
+</html>
